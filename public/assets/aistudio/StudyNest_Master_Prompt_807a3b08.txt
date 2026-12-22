@@ -1,0 +1,911 @@
+STUDYNEST
+
+COMPLETE WEBSITE DEVELOPMENT MASTER PROMPT
+
+Personal Academic Management, Weekly Planning & Study Tracking System
+
+You are an elite product designer, senior frontend engineer, software
+architect, database engineer, and UI/UX specialist.
+
+Build a complete, functional, highly polished website called StudyNest.
+
+StudyNest is a personal academic management system for a student who
+wants to organise their entire day, manage a permanent daily timetable,
+create weekly academic plans, distribute subjects and chapters across
+study sessions, track actual focused study time, and monitor academic
+progress.
+
+This is NOT a generic task-management website. It is a purpose-built
+academic operating system.
+
+The weekly planner is the heart of the application. The permanent daily
+routine provides its time structure. The subject and chapter database
+provides its academic content. The focus timer records actual work.
+Analytics measure performance.
+
+All modules must work together.
+
+================================================== # 1. PLATFORM,
+TECHNOLOGY AND DEPLOYMENT
+==================================================
+
+Platform
+
+Build a responsive WEBSITE, not a native Android application.
+
+The website must work on Android smartphones, Android tablets, iPhones,
+desktop computers, and laptops.
+
+The website must be deployable on GitHub Pages.
+
+Required technology stack
+
+Use: - React - TypeScript - Vite - Tailwind CSS or well-organised
+modular CSS - Lucide React for icons - Framer Motion for animations -
+Dexie.js with IndexedDB for persistent local database storage - Recharts
+for data visualisation - React Router or a GitHub Pages-compatible
+routing approach
+
+Use modern React practices, functional components, and strict TypeScript
+types.
+
+Architecture
+
+Separate UI components, business logic, database operations, data
+models, application state, reusable hooks, utility functions, page
+layouts, and feature modules.
+
+Avoid putting the entire application in one massive component. Avoid
+unnecessary dependencies.
+
+Offline-first functionality
+
+The application must work without requiring a backend server, Firebase,
+authentication, cloud hosting, paid APIs, an external database, or
+Gemini API access at runtime.
+
+All academic information, routines, weekly plans, and study records must
+persist locally using IndexedDB.
+
+The application must continue working after page refreshes and browser
+restarts.
+
+Use localStorage only for lightweight settings where appropriate.
+
+GitHub Pages requirements
+
+Prepare the application for GitHub Pages from the beginning.
+
+1.  Configure Vite’s base path properly.
+2.  Support deployment under a repository subpath, such as /studynest/.
+3.  Make the repository path easy to configure.
+4.  Ensure all static assets load correctly under the repository
+    subpath.
+5.  Prevent 404 errors when navigating or refreshing pages.
+6.  Provide a GitHub Actions workflow at .github/workflows/deploy.yml.
+7.  Deploy the production dist directory.
+8.  Include a complete README.md.
+9.  Include clear GitHub repository setup instructions.
+10. Ensure npm run build completes successfully.
+
+The deployed application must be completely static. Do not introduce
+server-side requirements.
+
+================================================== # 2. PRODUCT IDENTITY
+AND DESIGN LANGUAGE ==================================================
+
+Name
+
+StudyNest
+
+Tagline: “Your time. Your studies. Your progress.”
+
+Overall personality
+
+The application must feel cozy, casual, peaceful, minimal, academic,
+modern, friendly, premium, and distraction-free.
+
+It should feel like a comfortable digital study space, not a corporate
+management dashboard.
+
+Primary visual theme: BLUE × MILK WHITE
+
+Use this palette consistently:
+
+-   Main background: #F6F9FF
+-   Primary blue: #4387E8
+-   Deep blue: #2867C7
+-   Soft blue: #E6F0FF
+-   Card background: #FFFFFF
+-   Primary text: #26364D
+-   Secondary text: #8291A7
+-   Borders: #E8EEF7
+-   Success: #75B995
+-   Warning: #E6B86A
+
+The interface should predominantly use white, milk-white, and soft blue.
+Use primary blue to highlight selections, important actions, and active
+states. Do not make every element blue.
+
+Typography
+
+Use: - Poppins ExtraBold for major headings. - Poppins Bold for main
+section titles. - Poppins SemiBold for card titles and buttons. -
+Poppins Medium for labels. - Poppins Regular for English body text. -
+Noto Sans Bengali for Bengali text.
+
+Ensure Bengali text renders correctly.
+
+UI styling
+
+Use 16–22px rounded cards, subtle shadows, spacious layouts, balanced
+white space, clean typography, soft blue backgrounds, beautiful line
+icons, consistent spacing, smooth transitions, and carefully designed
+empty states.
+
+Avoid excessive gradients, neon colours, unnecessary borders, too many
+decorative illustrations, overcrowded dashboards, and excessive
+gamification.
+
+The final design should feel intentional and professionally
+art-directed.
+
+================================================== # 3. TIME FORMAT —
+IMPORTANT ==================================================
+
+Use the 12-hour clock format throughout the entire user interface.
+
+Display times with AM/PM, for example: - 6:00 AM - 9:30 AM - 12:30 PM -
+2:30 PM - 7:30 PM - 12:00 AM
+
+Do not display timetable times in 24-hour format anywhere in the normal
+interface.
+
+Use a reliable internal time representation for calculations and
+storage, but format every displayed time as a 12-hour time with AM/PM.
+
+All time pickers, routine cards, weekly planner sessions, timer history,
+analytics labels, and schedule summaries must consistently use the
+12-hour format.
+
+The day boundary must be handled correctly: - 12:00 AM means midnight. -
+12:00 PM means noon. - 11:59 PM is the final minute of the day.
+
+Do not confuse 12 AM and 12 PM.
+
+================================================== # 4. APPLICATION
+NAVIGATION ==================================================
+
+Create five primary navigation sections:
+
+1.  WEEK
+2.  ROUTINE
+3.  SUBJECTS
+4.  FOCUS
+5.  PROGRESS
+
+The default landing page must be WEEK.
+
+On mobile, use a clean bottom navigation bar with simple icons, short
+labels, and a clear active state.
+
+On desktop and tablets, use an elegant compact sidebar or horizontal
+navigation. Avoid wasting screen space.
+
+Use smooth navigation transitions. Create a separate settings entry
+point.
+
+================================================== # 5. WEEKLY PLANNER —
+THE CORE OF THE APPLICATION
+==================================================
+
+This is the most important feature of StudyNest. Invest substantial
+development and design effort in this module.
+
+The weekly planner must be powerful but incredibly easy to operate.
+
+Weekly structure
+
+The default week starts on Saturday.
+
+Week order: Saturday → Sunday → Monday → Tuesday → Wednesday → Thursday
+→ Friday.
+
+Allow the user to change the starting day in Settings.
+
+Show: - Current week. - Date range. - Seven day selectors. -
+Selected-day highlight. - Daily study timeline. - Subject names. -
+Assigned chapters. - Planned duration. - Completed sessions. - Pending
+sessions. - Actual focused duration.
+
+Provide previous-week and next-week navigation.
+
+Day selector
+
+Create beautiful day chips or tabs. Each day may show a subtle progress
+indicator. The selected day must be clearly highlighted. Changing a day
+should feel smooth and immediate.
+
+Study session cards
+
+Every planned study session should display: - Subject name. - Subject
+icon. - Subject accent colour. - Chapter names. - Start time. - End
+time. - Planned duration. - Priority indicator. - Completion status.
+
+Clicking a card must open its detailed session view.
+
+Creating study sessions
+
+Allow the user to: - Create a study session. - Select a date. - Select
+an available routine time window. - Select a subject. - Assign one or
+multiple chapters. - Set an expected duration. - Reorder assigned
+chapters. - Set priority. - Add optional notes. - Save the session.
+
+Allow editing and deleting sessions, moving sessions between weekdays,
+rescheduling unfinished sessions, and marking completed sessions.
+
+Chapter assignment
+
+When creating a session, open a subject and chapter selection interface.
+
+The user must be able to: 1. Select a subject. 2. View its available
+chapters. 3. Filter chapters by priority and completion status. 4.
+Select multiple chapters. 5. Assign their order. 6. Set the session
+duration. 7. Save the session.
+
+The weekly planner must display the selected chapter names, not merely
+the subject name.
+
+Unscheduled Chapters
+
+Create a dedicated area called “Unscheduled Chapters”.
+
+Show chapters that have not been allocated to an upcoming study session.
+
+Sort suggestions using: 1. High-priority chapters. 2. Approaching
+deadlines. 3. Overdue chapters. 4. Incomplete chapters not recently
+scheduled.
+
+Allow a user to schedule a chapter directly from this area.
+
+Weekly templates
+
+Allow users to save a weekly planning template, reuse a previous week’s
+subject distribution, duplicate a week, clear selected weekly sessions,
+and edit an existing template.
+
+When copying a weekly plan, never automatically mark copied sessions as
+completed.
+
+Scheduling rules
+
+The weekly planner must respect the user’s permanent routine.
+
+It should suggest and use valid study windows automatically.
+
+Do not schedule ordinary study sessions over sleep, meals, breaks,
+teacher sessions, or online classes.
+
+Detect overlapping sessions. Show useful warnings and allow the user to
+resolve conflicts.
+
+================================================== # 6. PERMANENT
+24-HOUR DAILY ROUTINE ==================================================
+
+This is the user’s actual permanent daily routine. It must be preloaded
+into the application.
+
+Do not replace it with a sample timetable or ask the user to recreate it
+manually.
+
+The daily routine is fixed, while subjects and chapters assigned to
+study sessions can change every week.
+
+A. Permanent daily routine
+
+  -----------------------------------------------------------------------
+  Time                    Activity                Duration
+  ----------------------- ----------------------- -----------------------
+  12:00 AM–6:00 AM        Sleep                   6 hours
+
+  6:00 AM–9:00 AM         Study Session 1         3 hours
+
+  9:00 AM–9:30 AM         Breakfast               30 minutes
+
+  9:30 AM–12:30 PM        Study Session 2         3 hours
+
+  12:30 PM–2:30 PM        Lunch / Shower / Prayer 2 hours
+
+  2:30 PM–5:00 PM         Sleep / Rest            2.5 hours
+
+  5:00 PM–6:00 PM         Prayer / Snacks         1 hour
+
+  6:00 PM–7:00 PM         Model Test              1 hour
+
+  7:00 PM–11:00 PM        Evening Academic Block  4 hours, subject to
+                                                  weekday variation
+
+  11:00 PM–12:00 AM       Free Time               1 hour
+  -----------------------------------------------------------------------
+
+The routine covers the complete 24-hour day.
+
+Total scheduled sleep/rest: 8.5 hours.
+
+Do not alter these times during initial setup.
+
+B. Evening schedule variation
+
+There are two types of days.
+
+TYPE 1: TEACHER DAYS
+
+Days: - Saturday - Monday - Tuesday
+
+On these days, replace the standard evening study block with:
+
+  Time                Activity
+  ------------------- -------------------
+  7:00 PM–7:30 PM     Free / Transition
+  7:30 PM–8:30 PM     Teacher Session
+  8:30 PM–9:00 PM     Free / Transition
+  9:00 PM–11:00 PM    Online Class
+  11:00 PM–12:00 AM   Free Time
+
+These variations must be automatically assigned to Saturday, Monday, and
+Tuesday.
+
+The teacher session and online class must be represented as separate
+activities.
+
+The time between commitments should remain free.
+
+Do not allocate ordinary study sessions over these commitments.
+
+TYPE 2: REGULAR STUDY DAYS
+
+Days: - Sunday - Wednesday - Thursday - Friday
+
+On these days:
+
+  Time                Activity
+  ------------------- ------------------------
+  7:00 PM–11:00 PM    Flexible Evening Study
+  11:00 PM–12:00 AM   Free Time
+
+The full four-hour evening block must be available for allocating
+subjects and chapters through the weekly planner.
+
+C. Study window configuration
+
+Register these predefined academic windows:
+
+1.  Morning Study Session 1: 6:00 AM–9:00 AM.
+2.  Morning Study Session 2: 9:30 AM–12:30 PM.
+3.  Model Test: 6:00 PM–7:00 PM.
+4.  Evening Academic Block: 7:00 PM–11:00 PM, with weekday variations.
+
+On teacher days: - 7:00 PM–7:30 PM is free. - 7:30 PM–8:30 PM is
+occupied by the teacher. - 8:30 PM–9:00 PM is free. - 9:00 PM–11:00 PM
+is occupied by online class.
+
+On regular days: - 7:00 PM–11:00 PM is fully available for flexible
+study.
+
+The morning study sessions are available every day.
+
+The model test is a separate activity that should remain visible and
+trackable.
+
+D. Study-hour calculations
+
+Calculate scheduled academic allocations accurately.
+
+Regular study days: - Session 1: 3 hours. - Session 2: 3 hours. - Model
+Test: 1 hour. - Evening Study: 4 hours. - Total academic allocation: 11
+hours.
+
+Teacher days: - Session 1: 3 hours. - Session 2: 3 hours. - Model Test:
+1 hour. - Teacher Session: 1 hour. - Online Class: 2 hours. - Total
+scheduled academic allocation: 10 hours.
+
+Teacher-day independent study and model-test allocation: 7 hours.
+
+Teacher-day online class: 2 hours.
+
+Teacher session: 1 hour.
+
+Never combine all categories into one inaccurate actual-study statistic.
+
+Track these independently: 1. Independent Focused Study. 2. Model Test.
+3. Online Class. 4. Teacher Session. 5. Breaks and Personal Time. 6.
+Sleep and Rest.
+
+Only actual recorded activity should contribute to actual-performance
+analytics.
+
+Scheduled duration and actual focused duration must remain separate.
+
+E. Routine editor
+
+Display the permanent routine as a beautiful vertical 24-hour timeline.
+
+Use different subtle visual treatments for: - Study blocks. - Sleep. -
+Meals. - Breaks. - Teacher sessions. - Online classes. - Model tests. -
+Free time.
+
+Make activities editable.
+
+Allow adding, editing, deleting, duplicating, changing time, changing
+category, and changing repetition days.
+
+Support multiple routine templates: - Regular School Day. - Holiday. -
+Weekend.
+
+Preload the actual routine and weekday variations defined above as the
+default template.
+
+Do not modify the default routine unless the user explicitly changes it.
+
+================================================== # 7. SUBJECT
+MANAGEMENT ==================================================
+
+Preload these exact 12 subjects into the database automatically on first
+launch:
+
+1.  General Mathematics.
+2.  Higher Mathematics.
+3.  Physics.
+4.  Chemistry.
+5.  Biology.
+6.  Bangla 1st Paper.
+7.  Bangla 2nd Paper.
+8.  English 1st Paper.
+9.  English 2nd Paper.
+10. Bangladesh and Global Studies.
+11. Religion.
+12. ICT.
+
+Each subject must have: - Unique ID. - Subject name. - Bengali display
+name when appropriate. - Unique icon. - Subtle accent colour. - Chapter
+count. - Completed chapter count. - Pending chapter count. - Completion
+percentage. - Total actual focused study duration. - Estimated remaining
+duration.
+
+Subject-specific visual themes
+
+Use subtle individual accents: - General Mathematics: soft blue. -
+Higher Mathematics: indigo. - Physics: sky blue. - Chemistry: soft
+violet. - Biology: soft green. - Bangla 1st Paper: warm peach. - Bangla
+2nd Paper: rose. - English 1st Paper: teal. - English 2nd Paper: cyan. -
+Bangladesh and Global Studies: muted amber. - Religion: gentle sage. -
+ICT: cool blue-grey.
+
+These are secondary accent colours. The overall design must remain blue
+and milk-white.
+
+Create beautiful subject cards. Clicking a subject should open its
+detailed subject page.
+
+Allow subjects to be added, renamed, reordered, edited, and removed.
+
+Store subjects in the database rather than hardcoding them only in the
+UI.
+
+================================================== # 8. CHAPTER
+MANAGEMENT AND SYLLABUS DATABASE
+==================================================
+
+Each subject should have its own chapter collection.
+
+Each chapter must include: - Chapter ID. - Subject ID. - Chapter
+number. - Chapter title. - Bengali title where relevant. - Chapter
+type. - Priority. - Completion status. - Estimated study duration. -
+Actual study duration. - Deadline. - Optional notes. - Source page. -
+Custom display order.
+
+Priority options: - High. - Medium. - Low.
+
+Completion status: - Not Started. - In Progress. - Completed.
+
+Allow creating, editing, deleting, duplicating, and reordering chapters;
+changing priority and completion status; adding notes and deadlines.
+
+Chapter import
+
+Prepare an import facility supporting JSON and CSV.
+
+Include: - File selection. - Preview. - Subject matching. - Duplicate
+detection. - Data validation. - Import confirmation. - Import summary.
+
+The application must be capable of receiving a complete verified SSC
+syllabus database later.
+
+IMPORTANT: Do not invent textbook chapter names. Initially create all 12
+subjects with empty chapter collections. Do not use fake chapters or
+placeholder textbook titles. Only populate actual chapters when verified
+data is provided through an import file or manually entered by the user.
+
+================================================== # 9. FOCUS MODE —
+STUDY TIMER ==================================================
+
+Create a beautiful, minimal, distraction-free Focus page.
+
+Include three timer modes.
+
+A. Pomodoro
+
+Default settings: - Focus duration: 25 minutes. - Short break: 5
+minutes. - Long break: 15 minutes.
+
+Allow all durations to be customised.
+
+B. Stopwatch
+
+Provide a simple stopwatch for uninterrupted sessions.
+
+C. Countdown
+
+Allow the user to select a custom duration.
+
+Timer appearance
+
+Use: - Large, elegant timer digits. - Circular progress ring. - Subtle
+blue colour transitions. - Subject name. - Chapter name. - Session
+type. - Clear controls.
+
+Controls: - Start. - Pause. - Resume. - Reset. - Finish.
+
+Session association
+
+Before starting, allow selection of a subject, chapter, and existing
+weekly study session.
+
+An unplanned study session should also be possible.
+
+Session records
+
+Every completed study session should record: - Date. - Start time. - End
+time. - Actual focused duration. - Subject. - Chapter. - Timer mode. -
+Associated planned session. - Completion status.
+
+Important timer rules: - Paused time must not count. - Break time must
+not count as focused time. - Only actual focus duration should be
+recorded. - Persist active timer state when refreshing. - Recover timer
+state accurately after navigating between pages. - Use timestamps rather
+than assuming browser intervals always run on time. - Support the active
+timer when the browser tab is temporarily in the background. - Never
+pretend that an alarm can always fire when the browser is completely
+closed.
+
+Use optional browser notifications where available and permitted.
+
+================================================== # 10. PERFORMANCE AND
+ANALYTICS ==================================================
+
+Create a beautiful Progress page.
+
+All statistics must be calculated from real database records.
+
+Never display sample or fabricated numbers in the live dashboard.
+
+Daily statistics
+
+Display: - Today’s planned study duration. - Today’s actual focused
+study duration. - Today’s model-test duration. - Today’s online-class
+duration. - Completed sessions. - Remaining planned sessions.
+
+Weekly statistics
+
+Display: - Total planned study duration. - Total actual focused study
+duration. - Subject-wise study distribution. - Completed chapters. -
+Pending chapters. - Completed study sessions. - Daily consistency. -
+Planned versus actual performance.
+
+Monthly statistics
+
+Display: - Monthly actual focused study time. - Monthly chapter
+completion. - Subject distribution. - Study trends. - Weekly
+comparisons.
+
+Charts
+
+Create: 1. Weekly study-hours bar chart. 2. Planned versus actual study
+comparison. 3. Subject-wise study distribution. 4. Chapter completion
+chart. 5. Daily study trend. 6. Monthly study trend.
+
+Use Recharts.
+
+Keep charts clean, minimal, and consistent with the blue-and-white
+theme.
+
+Important category distinction
+
+Maintain different statistics for: - Independent Focused Study. - Model
+Test. - Online Class. - Teacher Session.
+
+Allow analytics to display both: A. Pure self-study performance. B.
+Total academic engagement.
+
+Do not count scheduled time as actual study time.
+
+A completed timetable block must not automatically imply that study was
+actually completed.
+
+================================================== # 11. TODAY DASHBOARD
+AND REAL-TIME TIMELINE
+==================================================
+
+Create a beautiful Today view within the Week section.
+
+It must show: - Friendly greeting. - Current day and date. - Current
+activity. - Next upcoming activity. - Today’s study schedule. - Planned
+study hours. - Actual focused hours. - Completed sessions. - Remaining
+sessions.
+
+Add a vertical daily timeline.
+
+Highlight: - Completed activities. - Currently active activity. -
+Upcoming activities.
+
+Identify the current activity using the user’s local device time and
+timezone.
+
+Update the highlight automatically.
+
+Display every time in 12-hour AM/PM format.
+
+Keep this dashboard minimal, avoiding too many statistics.
+
+================================================== # 12. SETTINGS AND
+PERSONALISATION ==================================================
+
+Create a minimalist settings page.
+
+Include: - Display name. - Week starting day. - 12-hour time format as
+the default and preferred format. - Timer preferences. - Notification
+preferences. - Animation preferences. - Reduced motion setting. - Theme
+preferences. - Font preferences. - Data export. - Data import. - Reset
+application data.
+
+The time format must default to 12-hour AM/PM. Do not default to 24-hour
+display.
+
+Data backup
+
+Allow the user to: - Export all data as a JSON file. - Import a JSON
+backup. - Export selected records as CSV. - Preview data before
+restoration. - Validate imported data. - Detect duplicate records. -
+Confirm destructive operations.
+
+The user must be able to back up their full academic history.
+
+Display a clear warning that data is stored locally in the browser and
+does not automatically sync between devices.
+
+Never clear existing user data without confirmation.
+
+================================================== # 13. ANIMATIONS AND
+MICRO-INTERACTIONS ==================================================
+
+Use Framer Motion.
+
+The website should feel extremely smooth.
+
+Include: - Gentle page transitions. - Smooth day selection. - Animated
+progress indicators. - Beautiful modal transitions. - Subtle card
+interactions. - Animated chapter completion. - Smooth timer progress. -
+Gentle button feedback. - Smooth dropdowns and expanding panels. -
+Subtle loading transitions.
+
+Use short animations, generally around 150–250ms.
+
+Use spring animations where appropriate.
+
+Avoid excessive bouncing, autoplay animations, flashing elements,
+confetti, distracting movement, and long transitions.
+
+Respect the user’s reduced-motion preference.
+
+================================================== # 14. RESPONSIVE
+DESIGN ==================================================
+
+Design mobile-first.
+
+The website must be fully usable on mobile.
+
+On smartphones: - Use bottom navigation. - Use comfortable touch
+targets. - Use compact but readable cards. - Make the weekly day
+selector horizontally scrollable if necessary. - Use mobile-friendly
+modals or bottom sheets. - Keep important controls within easy reach.
+
+On tablets: - Use larger layouts. - Consider two-column planner views. -
+Make efficient use of screen space.
+
+On desktops: - Use sidebar navigation. - Display more planner
+information without unnecessary scrolling. - Support a wider timeline or
+calendar layout.
+
+Maintain consistent design quality across all screen sizes.
+
+================================================== # 15. PROGRESSIVE WEB
+APP READINESS ==================================================
+
+Prepare StudyNest as a Progressive Web App.
+
+Include: - manifest.webmanifest. - Appropriate application name. - App
+icons. - Theme colour. - Standalone display mode. - Service worker for
+caching the application shell. - Offline access to static assets.
+
+Ensure PWA setup works with the GitHub Pages base path.
+
+Do not cache sensitive user information unnecessarily.
+
+The website must remain usable even without PWA installation.
+
+================================================== # 16. APPLICATION
+FOLDER STRUCTURE ==================================================
+
+Organise the project into clean, reusable modules.
+
+Suggested structure:
+
+src/ assets/ components/ common/ navigation/ cards/ charts/ forms/
+modals/ features/ weekly-planner/ daily-routine/ subjects/ chapters/
+focus-timer/ analytics/ settings/ database/ schema/ migrations/
+repositories/ hooks/ layouts/ pages/ services/ types/ utils/ theme/
+
+Also include: - public/ - .github/workflows/ - README.md -
+vite.config.ts - package.json - tsconfig.json
+
+Do not put the entire application into App.tsx.
+
+Use reusable components and strongly typed models.
+
+================================================== # 17. FUNCTIONALITY
+AND VALIDATION REQUIREMENTS
+==================================================
+
+This is a functional software project.
+
+Do not stop at generating attractive screens.
+
+Every visible button must perform its intended action.
+
+Every form must save actual data.
+
+Every important interaction must work.
+
+The following must all function: - Five-section navigation. - Weekly day
+selection. - Week navigation. - Routine editing. - Teacher-day
+scheduling. - Subject management. - Chapter management. - Chapter
+selection. - Weekly session creation. - Session editing. - Session
+rescheduling. - Session completion. - Pomodoro. - Stopwatch. -
+Countdown. - Actual study-time recording. - Analytics. - JSON export. -
+JSON import. - CSV export. - Settings. - Database persistence.
+
+Validate: - Empty forms. - Invalid time ranges. - Duplicate subjects. -
+Duplicate imported chapters. - Overlapping routine activities. -
+Overlapping planned sessions. - Missing subject references. - Missing
+chapter references. - Invalid imported data. - Destructive reset
+operations.
+
+Show meaningful error and success messages.
+
+Provide helpful empty states.
+
+Do not use fake placeholder numbers in active analytics.
+
+================================================== # 18. DEVELOPMENT
+ROADMAP ==================================================
+
+Build the application in these phases.
+
+PHASE 1 — FOUNDATION - Project setup. - Vite and React configuration. -
+Global theme. - Typography. - Navigation. - Responsive layouts. -
+Database setup. - Database seeding. - 12 subjects.
+
+PHASE 2 — PERMANENT ROUTINE - Default 24-hour timetable. - Teacher-day
+variations. - Regular-day variations. - Routine editor. - Vertical
+timeline. - Study-window identification.
+
+PHASE 3 — WEEKLY PLANNER - Seven-day interface. - Weekly navigation. -
+Study-session cards. - Subject selection. - Chapter selection. - Session
+creation and editing. - Unscheduled chapters. - Routine integration.
+
+PHASE 4 — ACADEMIC DATABASE - Subject detail pages. - Chapter
+database. - Priority management. - Completion tracking. - JSON and CSV
+import.
+
+PHASE 5 — FOCUS SYSTEM - Pomodoro. - Stopwatch. - Countdown. - Subject
+and chapter association. - Study-session records.
+
+PHASE 6 — ANALYTICS - Daily statistics. - Weekly statistics. - Monthly
+statistics. - Planned versus actual comparisons. - Subject
+distribution. - Chapter completion.
+
+PHASE 7 — FINALISATION - Settings. - Data backup. - Data restoration. -
+PWA readiness. - GitHub Pages compatibility. - Performance testing. -
+Bug fixing.
+
+================================================== # 19. FINAL DESIGN
+AND PRODUCT VISION ==================================================
+
+StudyNest must be a personal academic companion that the user genuinely
+enjoys opening every day.
+
+The entire experience should feel effortless, minimal, cozy, smooth,
+organised, focused, beautiful, and reliable.
+
+The weekly planner must be the central feature.
+
+The permanent routine must be correctly preloaded.
+
+The 12 subjects must exist from the first launch.
+
+Chapter collections must be ready for accurate textbook data.
+
+The timer must record real focused study sessions.
+
+The analytics must reflect actual records.
+
+The entire website must be ready for GitHub Pages deployment.
+
+Do not compromise functionality for appearance.
+
+Do not compromise appearance for unnecessary complexity.
+
+Do not create fake functionality.
+
+Do not leave important buttons inactive.
+
+Do not replace the actual timetable with placeholder schedules.
+
+================================================== # 20. FINAL EXECUTION
+INSTRUCTIONS ==================================================
+
+Before coding:
+
+1.  Understand the entire specification.
+2.  Plan the component architecture.
+3.  Define the database models.
+4.  Define the design system.
+5.  Plan the navigation.
+6.  Identify the interactions between the weekly planner and permanent
+    routine.
+
+Then begin building the actual website.
+
+If the project already contains files, inspect the existing project and
+extend it without unnecessarily destroying working code.
+
+If the project is empty, create the project structure from scratch.
+
+Build in logical stages, but maintain one consistent architecture and
+design system throughout.
+
+After implementation: - Run TypeScript checks. - Run the production
+build. - Fix compilation errors. - Inspect responsive layouts. - Test
+database persistence. - Test routine scheduling. - Test weekly planner
+functionality. - Test timer accuracy. - Test backup and restoration. -
+Verify GitHub Pages asset paths. - Verify the deployment workflow. -
+Verify that all user-facing times display in 12-hour AM/PM format.
+
+Do not claim a feature is complete unless it actually works.
+
+If a feature cannot be completed in the current generation, clearly
+identify it rather than presenting a non-functional mockup.
+
+THE FINAL OBJECTIVE
+
+Build StudyNest — a complete, modern, elegant, blue-and-milk-white
+personal academic management website, with a fixed 24-hour daily
+routine, an intelligent weekly study planner, a complete subject and
+chapter management system, a powerful focus clock, and real academic
+performance analytics.
+
+Make it feel like a premium digital study space.
+
+Use 12-hour AM/PM time formatting throughout the user interface.
+
+Now execute the project.

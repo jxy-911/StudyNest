@@ -1,0 +1,160 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-canvas: #F6F9FF;
+  --color-primary: #4387E8;
+  --color-primary-deep: #2867C7;
+  --color-primary-soft: #E6F0FF;
+  --color-surface: #FFFFFF;
+  --color-ink: #26364D;
+  --color-ink-muted: #8291A7;
+  --color-line: #E8EEF7;
+  --color-success: #75B995;
+  --color-warning: #E6B86A;
+  --font-sans: "Poppins", "Noto Sans Bengali", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-bengali: "Noto Sans Bengali", "Poppins", ui-sans-serif, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --sn-bg: #F6F9FF;
+  --sn-surface: #FFFFFF;
+  --sn-surface-subtle: #F0F5FF;
+  --sn-primary: #4387E8;
+  --sn-primary-deep: #2867C7;
+  --sn-primary-soft: #E6F0FF;
+  --sn-ink: #26364D;
+  --sn-ink-muted: #6E7E95;
+  --sn-border: #E4ECF7;
+  --sn-success: #4F9A75;
+  --sn-success-soft: #EAF5EF;
+  --sn-warning: #C9923B;
+  --sn-warning-soft: #FDF5E6;
+  --sn-danger: #C75C5C;
+  --sn-danger-soft: #FDEEEF;
+  --sn-shadow: 0 2px 12px -4px rgba(38, 54, 77, 0.06), 0 1px 2px 0 rgba(38, 54, 77, 0.03);
+}
+
+.dark {
+  color-scheme: dark;
+  --sn-bg: #0F1726;
+  --sn-surface: #172235;
+  --sn-surface-subtle: #1D2B44;
+  --sn-primary: #639FF2;
+  --sn-primary-deep: #85B5F7;
+  --sn-primary-soft: #1E3254;
+  --sn-ink: #E8EFFA;
+  --sn-ink-muted: #94A4BD;
+  --sn-border: #263550;
+  --sn-success: #75B995;
+  --sn-success-soft: #183228;
+  --sn-warning: #E6B86A;
+  --sn-warning-soft: #362B1A;
+  --sn-danger: #E07A7A;
+  --sn-danger-soft: #381F22;
+  --sn-shadow: 0 2px 12px -4px rgba(0, 0, 0, 0.35);
+}
+
+@layer base {
+  html {
+    font-family: "Poppins", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+    background-color: var(--sn-bg);
+    color: var(--sn-ink);
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--sn-bg);
+    color: var(--sn-ink);
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  .font-bn {
+    font-family: "Noto Sans Bengali", "Poppins", ui-sans-serif, sans-serif;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    outline-color: var(--sn-primary);
+  }
+}
+
+.font-scale-compact {
+  font-size: 14px;
+}
+
+.font-scale-default {
+  font-size: 15.5px;
+}
+
+.font-scale-comfortable {
+  font-size: 17px;
+}
+
+.card-surface {
+  background-color: var(--sn-surface);
+  border: 1px solid var(--sn-border);
+  box-shadow: var(--sn-shadow);
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(130, 145, 167, 0.32);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(67, 135, 232, 0.45);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Reduced motion support */
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "StudyNest",
+  "description": "Your time. Your studies. Your progress. Personal academic management, fixed 24-hour daily routine, weekly study planner, subject and chapter database, focus timer, and progress analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
